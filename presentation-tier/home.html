@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDO SHOES - Indonesian Local Shoes Catalog Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Koulen&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <style>
+        .font-koulen { font-family: 'Koulen', sans-serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="font-poppins bg-[#ffffff] text-black antialiased">
+
+    <nav class="bg-[#B99470] fixed w-full z-20 top-0 start-0 border-b border-gray-200">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3">
+                <img src="img/home/Logo.png" alt="Indo Shoes Logo" class="h-10 w-10 object-contain rounded-full">
+                <span class="self-center text-3xl font-koulen tracking-wider text-black">INDO SHOES</span>
+            </a>
+            
+            <div class="flex md:order-2 items-center space-x-3 md:space-x-4">
+                <div class="relative hidden md:block w-64">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 20 20"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/></svg>
+                    </div>
+                    <input type="text" class="block w-full p-2 ps-10 text-sm text-black border border-gray-300 rounded-lg bg-white focus:ring-black focus:border-black" placeholder="Search Shoes, Brand...">
+                </div>
+                
+                <button type="button" class="text-white bg-[#000000] hover:bg-gray-900 font-medium rounded-lg text-sm px-4 py-2 text-center flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+                    <span>Login</span>
+                </button>
+                <button type="button" class="text-black bg-white hover:bg-gray-100 font-medium rounded-lg text-sm px-4 py-2 text-center border border-gray-200 hidden sm:inline-block">Sign Up</button>
+            </div>
+            
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium md:space-x-8 md:flex-row md:mt-0 md:bg-transparent">
+                    <li><a href="#" class="block py-2 px-3 text-black font-semibold">Home</a></li>
+                    <li>
+                        <button id="dropPria" data-dropdown-toggle="itemsPria" class="flex items-center justify-between w-full py-2 px-3 text-black">Man <svg class="w-2.5 h-2.5 ms-2.5" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/></svg></button>
+                        <div id="itemsPria" class="z-10 hidden bg-white rounded-lg shadow w-44">
+                            <ul class="py-2 text-sm text-gray-700">
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Sneakers</a></li>
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Sports</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <button id="dropWanita" data-dropdown-toggle="itemsWanita" class="flex items-center justify-between w-full py-2 px-3 text-black">Women <svg class="w-2.5 h-2.5 ms-2.5" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/></svg></button>
+                        <div id="itemsWanita" class="z-10 hidden bg-white rounded-lg shadow w-44">
+                            <ul class="py-2 text-sm text-gray-700">
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Sneakers</a></li>
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Running</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <button id="dropMerek" data-dropdown-toggle="itemsMerek" class="flex items-center justify-between w-full py-2 px-3 text-black font-bold">Local Brands <svg class="w-2.5 h-2.5 ms-2.5" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/></svg></button>
+                        <div id="itemsMerek" class="z-10 hidden bg-white rounded-lg shadow w-44">
+                            <ul class="py-2 text-sm text-gray-700">
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Johnson</a></li>
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Athletica</a></li>
+                                <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Aero Street</a></li>
+                                <li><a href="page/localbrand_compass.html" class="block px-4 py-2 hover:bg-amber-50 text-amber-900 font-bold">Compass</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="mt-16 bg-gray-100 relative overflow-hidden h-[500px]">
+        <img src="img/home/Content.png" alt="Hero Banner" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <div class="text-center text-white px-4">
+                <h1 class="text-6xl md:text-8xl font-koulen tracking-widest uppercase mb-2">INDONESIAN SHOES</h1>
+                <p class="text-lg md:text-2xl font-light italic text-gray-200">"Langkahkan Kaki ke Warisan, Melangkah dengan Gaya"</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto -mt-16 relative z-10 px-4 mb-16">
+        <div class="bg-[#ffffff] rounded-xl p-8 md:p-12 shadow-2xl border border-gray-100 text-center">
+            <h2 class="text-4xl font-koulen text-[#B99470] tracking-wide mb-4">BRAND LOCAL SHOES</h2>
+            <p class="text-gray-700 leading-relaxed text-base md:text-lg">
+                Platform <strong class="text-black">INDO SHOES</strong> hadir sebagai ruang kurasi digital interaktif terbaik untuk produk alas kaki buatan anak bangsa. Kami bangga memperkenalkan keunikan produk lokal yang membawa nilai filosofis tinggi serta perpaduan teknik batik dan tenun tradisional dengan inovasi dalam pembuatan modern. Menghasilkan mutu komoditas yang tangguh dan siap bersaing dengan industri global.
+            </p>
+        </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto px-4 mb-20">
+        <h3 class="text-3xl font-koulen tracking-wider text-center mb-8 text-[#2F1C19]">6 KOLEKSI UNGGULAN TERKINI</h3>
+        <div id="indicators-carousel" class="relative w-full" data-carousel="static">
+            <div class="relative h-56 overflow-hidden rounded-lg md:h-96 bg-gray-50">
+                <div class="hidden duration-700 ease-in-out" data-carousel-item="active"><img src="img/home/Carousel_1.png" class="absolute block w-full h-full object-contain" alt="1"></div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item><img src="img/home/Carousel_2.png" class="absolute block w-full h-full object-contain" alt="2"></div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item><img src="img/home/Carousel_3.png" class="absolute block w-full h-full object-contain" alt="3"></div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item><img src="img/home/Carousel_4.png" class="absolute block w-full h-full object-contain" alt="4"></div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item><img src="img/home/Carousel_5.png" class="absolute block w-full h-full object-contain" alt="5"></div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item><img src="img/home/Carousel_6.png" class="absolute block w-full h-full object-contain" alt="6"></div>
+            </div>
+            <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4" data-carousel-prev>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/30 text-white font-bold">&lt;</span>
+            </button>
+            <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4" data-carousel-next>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/30 text-white font-bold">&gt;</span>
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-[#000000] text-gray-400 py-12 border-t border-[#2F1C19]">
+        <div class="max-w-screen-xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="text-white font-koulen text-2xl tracking-widest mb-4">INDO SHOES</h4>
+                <p class="text-sm">Platform pusat katalog dan kurasi terintegrasi ekosistem industri kreatif sepatu lokal terbaik di Indonesia.</p>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold mb-3">Services</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Get Help</a></li>
+                    <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold mb-3">Policies</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-semibold mb-3">TimTam Project</h5>
+                <p class="text-sm text-gray-500">Mata Kuliah Proyek Pemrograman<br>Universitas AMIKOM Yogyakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+</body>
+</html>
